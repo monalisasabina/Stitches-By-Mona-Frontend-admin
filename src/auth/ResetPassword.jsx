@@ -71,7 +71,11 @@ function ResetPassword(){
 
             const data =  await response.json();
 
+            console.log("response status:", response.status);
+            console.log("response data:", data);
+
             // Bad response
+            // data? : prevents js from throwing an error when data is null
             if(!response.ok){
                 throw new Error(data.message || "Password reset failed")
             }
