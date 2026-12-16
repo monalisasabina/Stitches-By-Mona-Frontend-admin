@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { NavLink , useNavigate } from "react-router-dom"
+import { IoIosArrowDropdown, IoIosArrowDropup } from "react-icons/io";
+import "./navbar.css"
 
 function NavBar(){
 
-    const navigate = useNavigate();
+    const[showAdminDropdown, setShowAdminDropdown] = useState(false);
 
+    const navigate = useNavigate();
 
     // LOGGING OUT
     async function handleLogout(){
@@ -42,10 +46,53 @@ function NavBar(){
 
             <div className="navbar_links">
 
+                {/* DASHBOARD */}
                 <NavLink to="/">Dashboard</NavLink>
-                <NavLink to="/admin_settings">Admin Settings</NavLink>
-                <NavLink to="/register_new_admin">Register New Admin</NavLink>
-                <NavLink to="/admin_list">Admin List</NavLink>
+
+
+                {/* ADMIN DROPDOWN */}
+                <div className="admin_dropdown">
+
+                    <button 
+                          className="admin_drop_btn"
+                          onClick={() => setShowAdminDropdown(!showAdminDropdown)}
+
+                        >Admin 
+                        
+                        {showAdminDropdown ? <IoIosArrowDropup/> : <IoIosArrowDropdown/>}
+
+                    </button>
+
+                    {showAdminDropdown && (
+
+                        <div className="admin_dropdown-content">
+
+                            <NavLink 
+                                to="/admin_settings"
+                                onClick={() => setShowAdminDropdown(false)}
+
+                                >Admin Settings
+
+                            </NavLink>
+
+                            <NavLink 
+                                to="/register_new_admin"
+                                onClick={() => setShowAdminDropdown(false)}
+
+                                >Register New Admin
+                            </NavLink>
+
+                            <NavLink 
+                                to="/admin_list" 
+                                onClick={() => setShowAdminDropdown(false)}
+
+                                >Admin List
+                            </NavLink>
+                        </div>
+                    )}       
+                </div>
+
+                {/* LOGOUT BUTTON */}
                 <button onClick={handleLogout}>Logout</button>
                 
             </div>

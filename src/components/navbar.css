@@ -1,0 +1,64 @@
+
+/* ---------------------------------------------------------------------------------------------------- */
+/* ADMIN OPTION */
+
+
+/* ADMIN DROPDOWN CONTAINER */
+.admin_dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* DROPDOWN BUTTON */
+.admin_drop_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* DROPDOWN CONTENT */
+.admin_dropdown-content {
+    position: absolute;
+    top: 110%;
+    left: 0;
+
+    width: 100%;
+    min-width: 180px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 8px 0;
+    border-radius: 6px;
+
+    z-index: 1000;
+}
+
+/* DROPDOWN LINKS */
+.admin_dropdown-content a {
+    display: block;
+
+    padding: 10px 15px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 15px;
+}
+
+/* HOVER EFFECT */
+.admin_dropdown-content a:hover {
+    font-weight: bold;
+}
+
+
+/* ----------------------------------------------------------------------------------------------------- */
