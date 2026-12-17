@@ -7,6 +7,7 @@ import RegisterNewAdmin from "../auth/RegisterNewAdmin";
 import AdminList from "../pages/adminList";
 import ForgetPassword from "../auth/ForgetPassword";
 import ResetPassword from "../auth/ResetPassword";
+import ProductList from "../pages/ProductList";
 
 const routes = [
 
@@ -48,6 +49,10 @@ const routes = [
                     {
                         path: "admin_list",
                         element: <AdminList/>
+                    },
+                    {
+                        path: "product_list",
+                        element: <ProductList/>
                     },
                    
                 ]

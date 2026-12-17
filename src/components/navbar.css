@@ -2,7 +2,6 @@
 /* ---------------------------------------------------------------------------------------------------- */
 /* ADMIN OPTION */
 
-
 /* ADMIN DROPDOWN CONTAINER */
 .admin_dropdown {
     position: relative;
@@ -41,6 +40,8 @@
     border-radius: 6px;
 
     z-index: 1000;
+
+    background-color: #fff;
 }
 
 /* DROPDOWN LINKS */
@@ -59,6 +60,5 @@
 .admin_dropdown-content a:hover {
     font-weight: bold;
 }
-
 
 /* ----------------------------------------------------------------------------------------------------- */

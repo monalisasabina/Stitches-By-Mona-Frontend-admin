@@ -6,6 +6,7 @@ import "./navbar.css"
 function NavBar(){
 
     const[showAdminDropdown, setShowAdminDropdown] = useState(false);
+    const[showProductDropdown, setShowProductDropdown] = useState(false);
 
     const navigate = useNavigate();
 
@@ -90,6 +91,33 @@ function NavBar(){
                             </NavLink>
                         </div>
                     )}       
+                </div>
+
+                {/* PRODUCTS */}
+                <div className="products_dropdown_cont">
+
+                    {/* Product Button */}
+                     <button 
+                          className="admin_drop_btn"
+                          onClick={() => setShowProductDropdown(!showProductDropdown)}
+
+                        >Products 
+                        
+                        {showProductDropdown ? <IoIosArrowDropup/> : <IoIosArrowDropdown/>}
+
+                    </button>
+
+                    {/* Product list */}
+                    {showProductDropdown && (
+
+                        <NavLink 
+                                to="/product_list" 
+                                onClick={() => setShowProductDropdown(false)}
+
+                                >Product List
+                        </NavLink>
+
+                    )}
                 </div>
 
                 {/* LOGOUT BUTTON */}
