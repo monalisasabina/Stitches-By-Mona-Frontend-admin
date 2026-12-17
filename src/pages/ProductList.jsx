@@ -4,7 +4,8 @@ function ProductList(){
 
     // states
     const [products, setProducts] = useState([]);
-    const [errors, setErrors] = useState(false);
+    const [errors, setErrors] = useState("");
+    
 
     // Fetching Data
     useEffect(() =>{
@@ -46,11 +47,27 @@ function ProductList(){
         getProducts();
     }, []);
 
-    // Stocks Function
 
+    // Check Stocks Function
+    function checkStock(product){
 
+     
+        if (!product.is_available){
+             
+            return "Out of stock";
 
+        }else if (product.stock <=5) {
 
+            return "Almost out of stock";
+
+        }else {
+
+            return "Available";
+        }
+
+        
+    };
+        
 
     return(
         <div className="product_list_cont">
@@ -75,7 +92,7 @@ function ProductList(){
 
 
                         <p> <span>Number of stock:</span> {product.stock}</p>
-                        <p>Availability: {product.is_available}</p>
+                        <p> Stock Status: {checkStock(product)}</p>
 
 
                 </div>
@@ -88,4 +105,4 @@ function ProductList(){
     )
 }
 
-export default ProductList
+export default ProductList;
