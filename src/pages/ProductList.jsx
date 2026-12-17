@@ -47,7 +47,7 @@ function ProductList(){
     }, []);
 
     // Stocks Function
-    
+
 
 
 
@@ -71,6 +71,7 @@ function ProductList(){
                         <p><span>ID.NO:</span> {product.id} </p>
                         <p><span>Category:</span> {product.category}</p>
                         <p><span>Description: </span>{product.description}</p>
+                        <p><span>Added on:</span> {product.created_at}</p>
 
 
                         <p> <span>Number of stock:</span> {product.stock}</p>
