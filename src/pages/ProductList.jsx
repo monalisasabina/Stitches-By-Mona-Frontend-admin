@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import "./ProductList.css"
 
 function ProductList(){
 
@@ -51,7 +52,6 @@ function ProductList(){
     // Check Stocks Function
     function checkStock(product){
 
-     
         if (!product.is_available){
              
             return "Out of stock";
@@ -78,29 +78,38 @@ function ProductList(){
             {errors && <p>{errors}</p>}
 
             {/* PRODUCT CARDS */}
-            {products.map((product) =>(
-                <div
-                    key={product.id} 
-                    className="prod">
+            <div className="prod_grid">
 
-                        <h3>{product.name}</h3>
-                        <img src={product.image_url}/>
-                        <p><span>ID.NO:</span> {product.id} </p>
-                        <p><span>Category:</span> {product.category}</p>
-                        <p><span>Description: </span>{product.description}</p>
-                        <p><span>Added on:</span> {product.created_at}</p>
+                {products.map((product) =>(
+                    <div
+                        key={product.id} 
+                        className="prod_card">
 
+                            <h3>{product.name}</h3>
 
-                        <p> <span>Number of stock:</span> {product.stock}</p>
-                        <p> Stock Status: {checkStock(product)}</p>
+                            <img src={product.image_url} alt={product.name} />
 
+                            <p><span>Product ID:</span> {product.id} </p>
 
-                </div>
-            ))}
+                            <p><span>Category:</span> {product.category}</p>
+
+                            <p><span>Description: </span>{product.description}</p>
+
+                            <p><span>Date Added:</span> {new Date(product.created_at).toLocaleDateString()}</p>
+
+                            <p><span>Price:</span> KSH {Number(product.price).toFixed(2)}</p>
+                            {/* Number(): ensures the value is treated as a number before calling toFixed() */}
+
+                            <p> <span>Number of stock:</span> {product.stock}</p>
+
+                            <p className="availability"> Stock Status: {checkStock(product)}</p>
+
+                    </div>
+               ))}
+
+            </div>
             
-        
-
-
+            
         </div>
     )
 }

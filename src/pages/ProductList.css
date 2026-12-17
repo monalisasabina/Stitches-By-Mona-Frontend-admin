@@ -1,0 +1,140 @@
+
+/* =================================
+   PRODUCT LIST PAGE
+================================= */
+
+.product_list_cont {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    background: #f7f7f8;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    color: #252525;
+}
+
+/* PAGE TITLE */
+
+.prod_title {
+    font-size: 26px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+    margin: 0 0 25px;
+}
+
+/* =================================
+   PRODUCT GRID
+================================= */
+
+.prod_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* =================================
+   PRODUCT CARD
+================================= */
+
+.prod_card {
+    background: #ffffff;
+    border: 1px solid #e9e9eb;
+    border-radius: 14px;
+    padding: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prod_card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* PRODUCT NAME */
+
+.prod_card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin: 0 0 14px;
+}
+
+/* PRODUCT IMAGE */
+
+.prod_card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #f0f0f0;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* PRODUCT DETAILS */
+
+.prod_card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #777777;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.prod_card p span {
+    color: #333333;
+    font-weight: 550;
+}
+
+/* AVAILABILITY STATUS */
+
+.prod_card .availability {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eeeeef;
+    color: #444444;
+    margin-top: 10px;
+}
+
+/* ERROR MESSAGE */
+
+.product_list_cont > p {
+    padding: 12px 15px;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    background: #ffffff;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+    .prod_grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .product_list_cont {
+        padding: 18px;
+    }
+
+    .prod_title {
+        font-size: 22px;
+    }
+
+    .prod_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prod_card img {
+        height: 220px;
+    }
+}
